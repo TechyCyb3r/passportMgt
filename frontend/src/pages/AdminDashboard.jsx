@@ -32,7 +32,7 @@ const AdminDashboard = () => {
       setError('');
       
       // Fetch statistics
-      const statsResponse = await fetch('http://localhost:5000/api/admin/dashboard');
+      const statsResponse = await fetch('https://passportmgt-backend.vercel.app/api/admin/dashboard');
       const statsData = await statsResponse.json();
       console.log('Stats response:', statsData);
 
@@ -45,7 +45,7 @@ const AdminDashboard = () => {
       }
 
       // Fetch applications
-      const appsResponse = await fetch('http://localhost:5000/api/admin/applications');
+      const appsResponse = await fetch('https://passportmgt-backend.vercel.app/api/admin/applications');
       const appsData = await appsResponse.json();
       console.log('Apps response:', appsData);
 
@@ -69,7 +69,7 @@ const AdminDashboard = () => {
   const handleStatusChange = async (applicationId, newStatus) => {
     try {
       console.log('Updating status for', applicationId, 'to', newStatus);
-      const response = await fetch(`http://localhost:5000/api/admin/applications/${applicationId}/status`, {
+      const response = await fetch(`https://passportmgt-backend.vercel.app/api/admin/applications/${applicationId}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -114,7 +114,7 @@ const AdminDashboard = () => {
   const handleDeleteApplication = async (appId) => {
     if (window.confirm('Are you sure you want to delete this application? This action cannot be undone.')) {
       try {
-        const response = await fetch(`http://localhost:5000/api/admin/applications/${appId}`, {
+        const response = await fetch(`https://passportmgt-backend.vercel.app/api/admin/applications/${appId}`, {
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',
@@ -142,7 +142,7 @@ const AdminDashboard = () => {
 
   const handleUpdateApplication = async (appId, updatedData) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/admin/applications/${appId}`, {
+      const response = await fetch(`https://passportmgt-backend.vercel.app/api/admin/applications/${appId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

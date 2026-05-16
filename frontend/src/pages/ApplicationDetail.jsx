@@ -16,7 +16,7 @@ const ApplicationDetail = () => {
   const fetchApplicationDetail = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`http://localhost:5000/api/applications/${id}`);
+      const response = await fetch(`https://passportmgt-backend.vercel.app/api/applications/${id}`);
       const data = await response.json();
 
       if (data.success) {

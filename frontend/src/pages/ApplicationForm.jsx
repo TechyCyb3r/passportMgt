@@ -30,7 +30,7 @@ const ApplicationForm = () => {
     setMessage({ type: '', text: '' });
 
     try {
-      const response = await fetch('http://localhost:5000/api/applications', {
+      const response = await fetch('https://passportmgt-backend.vercel.app/api/applications', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

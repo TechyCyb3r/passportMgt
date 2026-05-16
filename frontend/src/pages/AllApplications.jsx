@@ -17,8 +17,8 @@ const AllApplications = () => {
     try {
       setLoading(true);
       const url = filter 
-        ? `http://localhost:5000/api/applications?status=${filter}`
-        : 'http://localhost:5000/api/applications';
+        ? `https://passportmgt-backend.vercel.app/api/applications?status=${filter}`
+        : 'https://passportmgt-backend.vercel.app/api/applications';
 
       const response = await fetch(url);
       const data = await response.json();
@@ -41,7 +41,7 @@ const AllApplications = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this application?')) {
       try {
-        const response = await fetch(`http://localhost:5000/api/applications/${id}`, {
+        const response = await fetch(`https://passportmgt-backend.vercel.app/api/applications/${id}`, {
           method: 'DELETE'
         });
         const data = await response.json();

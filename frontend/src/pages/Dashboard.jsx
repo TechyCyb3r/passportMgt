@@ -23,7 +23,7 @@ const Dashboard = () => {
 
     const fetchStats = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/applications');
+            const response = await fetch('https://passportmgt-backend.vercel.app/api/applications');
             const data = await response.json();
             // assuming the API returns an array of applications with a 'status' field
             if (data.success) {
